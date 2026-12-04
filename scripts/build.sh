@@ -18,9 +18,12 @@ mkdir -p "$SRC_DIR" "$WORK_DIR" "$STAGE_DIR/jni" "$OUTPUT_DIR"
 
 resolve_ndk() {
     for candidate in "${ANDROID_NDK_HOME:-}" "${ANDROID_NDK_ROOT:-}" "${ANDROID_NDK_LATEST_HOME:-}" "$HOME/android-ndk-$NDK_VERSION"; do
-        if [[ -n "$candidate" && -d "$candidate/toolchains/llvm/prebuilt/linux-x86_64/bin" ]]; then
-            export ANDROID_NDK_HOME="$candidate"
-            return 0
+        if [[ -n "$candidate" && -d "$candidate/toolchains/llvm/prebuilt/linux-x86_64/bin" && -f "$candidate/source.properties" ]]; then
+            if grep -qE '^Pkg\.Revision\s*=\s*27\.3\.' "$candidate/source.properties"; then
+                export ANDROID_NDK_HOME="$candidate"
+                echo "Using Android NDK: $ANDROID_NDK_HOME"
+                return 0
+            fi
         fi
     done
 
@@ -33,6 +36,7 @@ resolve_ndk() {
     echo "Extracting Android NDK $NDK_VERSION..."
     unzip -q -o "$ndk_zip" -d "$HOME"
     export ANDROID_NDK_HOME="$HOME/android-ndk-$NDK_VERSION"
+    echo "Using Android NDK: $ANDROID_NDK_HOME"
 }
 
 verify_sha256() {
@@ -226,7 +230,7 @@ for abi in $ABIS; do
     build_abi "$abi"
 done
 
-"$REPO_ROOT/scripts/verify-elf.sh" "$TOOLCHAIN" "$STAGE_DIR/jni"
+bash "$REPO_ROOT/scripts/verify-elf.sh" "$TOOLCHAIN" "$STAGE_DIR/jni"
 
 rm -f "$OUTPUT_ZIP"
 python3 - "$STAGE_DIR" "$OUTPUT_ZIP" "$FFMPEG_VERSION" "$LAME_VERSION" "$ANDROID_NDK_HOME" "$ANDROID_API" "$OUTPUT_DIR/build-manifest.json" <<'PYEOF'
