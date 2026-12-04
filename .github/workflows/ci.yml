@@ -1,0 +1,30 @@
+name: CI Build Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-arm64-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check shell script syntax
+        run: bash -n scripts/build.sh scripts/verify-elf.sh
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y curl make nasm pkg-config python3 unzip xz-utils
+
+      - name: Build and verify arm64-v8a audio FFmpeg
+        env:
+          ABIS: arm64-v8a
+          OUTPUT_DIR: ${{ runner.temp }}/dist
+          BUNDLE_NAME: ffmpeg-audio-arm64-check.zip
+        run: bash scripts/build.sh

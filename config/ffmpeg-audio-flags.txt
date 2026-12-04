@@ -1,0 +1,28 @@
+--enable-gpl
+--enable-version3
+--enable-shared
+--disable-static
+--enable-small
+--enable-pic
+--disable-doc
+--disable-debug
+--disable-avdevice
+--disable-postproc
+--disable-network
+--disable-autodetect
+--enable-zlib
+--enable-ffmpeg
+--enable-ffprobe
+--disable-ffplay
+--disable-everything
+--enable-libmp3lame
+--enable-protocol=file,pipe
+# Keep image2/webp/jpeg/png for offline album cover conversion during MP3 muxing
+--enable-demuxer=mov,matroska,ogg,mp3,aac,flac,wav,image2,image2pipe,webp_pipe,jpeg_pipe,png_pipe,mjpeg,concat
+--enable-muxer=mp3,mp4,ipod,matroska,ogg,opus,flac,wav,image2,image2pipe,mjpeg,null
+--enable-decoder=aac,aac_latm,opus,vorbis,mp3,mp3float,flac,pcm_s16le,pcm_s24le,pcm_s32le,pcm_f32le,pcm_u8,webp,png,mjpeg
+--enable-encoder=libmp3lame,aac,flac,pcm_s16le,png,mjpeg
+--enable-parser=aac,aac_latm,opus,vorbis,mpegaudio,flac,webp,png,mjpeg
+--enable-bsf=aac_adtstoasc,extract_extradata
+# Keep atrim/afade/loudnorm/aresample for trimming and audio normalization filters
+--enable-filter=aresample,aformat,anull,atrim,afade,volume,loudnorm,acompressor,scale,crop,format,null,copy

@@ -1,0 +1,6 @@
+dist/
+build/
+*.zip
+SHA256SUMS.txt
+build-manifest.json
+.DS_Store
