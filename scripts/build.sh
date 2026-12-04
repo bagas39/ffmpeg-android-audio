@@ -10,7 +10,7 @@ SRC_DIR="${SRC_DIR:-$BUILD_ROOT/src}"
 WORK_DIR="$BUILD_ROOT/work"
 STAGE_DIR="$BUILD_ROOT/stage"
 OUTPUT_DIR="${OUTPUT_DIR:-$REPO_ROOT/dist}"
-BUNDLE_NAME="${BUNDLE_NAME:-ffmpeg-audio-android-v${FFMPEG_VERSION}-audio-1.zip}"
+BUNDLE_NAME="${BUNDLE_NAME:-ffmpeg-audio-android-v${FFMPEG_VERSION}-audio-2.zip}"
 OUTPUT_ZIP="$OUTPUT_DIR/$BUNDLE_NAME"
 JOBS="${JOBS:-$(nproc)}"
 

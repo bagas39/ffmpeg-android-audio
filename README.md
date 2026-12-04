@@ -41,7 +41,7 @@ Total release archive size (`ffmpeg-audio-android-v7.1.1-audio-1.zip`): `6.56 MB
 ## Enabled FFmpeg Components
 
 - Audio encoders and decoders: `libmp3lame` (static), `aac`, `aac_latm`, `opus`, `vorbis`, `mp3`, `mp3float`, `flac`, `pcm_s16le`, `pcm_s24le`, `pcm_s32le`, `pcm_f32le`, `pcm_u8`
-- Containers and demuxers: `mov` (`m4a`/`mp4`), `matroska` (`webm`), `ogg`, `mp3`, `aac`, `flac`, `wav`, `concat`
+- Containers, demuxers, and bitstream filters: `mov` (`m4a`/`mp4`), `matroska` (`webm`), `ogg`, `mp3`, `aac`/`adts`, `flac`, `wav`, `concat`, `ffmetadata` (used by `yt-dlp --add-metadata` for chapters and ID3 tags), plus `aac_adtstoasc`, `extract_extradata`, and `mjpeg2jpeg`
 - Album cover handling (`--embed-thumbnail`): `webp`, `png`, `mjpeg` decoders/encoders plus `scale`, `crop`, `format`, `image2`, `webp_pipe`
 - Audio filters: `aresample`, `aformat`, `anull`, `atrim`, `afade`, `volume`, `loudnorm`, `acompressor`
 

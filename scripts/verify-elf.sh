@@ -28,11 +28,12 @@ for abi_dir in "$STAGE_JNI_DIR"/*; do
 
     python3 -c '
 import sys
-data = open(sys.argv[1], "rb").read()
-assert b"--enable-gpl" in data and b"--enable-version3" in data, (
-    f"GPLv3 build flags missing from {sys.argv[1]}"
-)
-' "$abi_dir/libffmpeg.so"
+ff_data = open(sys.argv[1], "rb").read()
+avf_data = open(sys.argv[2], "rb").read()
+for flag in (b"--enable-gpl", b"--enable-version3", b"--enable-libmp3lame", b"ffmetadata", b"mjpeg2jpeg", b"aac_adtstoasc"):
+    assert flag in ff_data, f"Required flag {flag.decode()} missing from {sys.argv[1]}"
+assert b"ffmetadata" in avf_data, f"ffmetadata demuxer/muxer missing from {sys.argv[2]}"
+' "$abi_dir/libffmpeg.so" "$abi_dir/libavformat.so"
 
     for elf in "$abi_dir"/*.so; do
         name="$(basename "$elf")"
