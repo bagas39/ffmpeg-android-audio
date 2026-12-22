@@ -1,0 +1,61 @@
+name: Bug Report
+description: Report a build failure, ELF verification error, missing audio component, or Android runtime linking issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Issue Category
+      description: Select the area that best matches the problem.
+      options:
+        - Build failure / NDK
+        - ELF verification / 16 KB alignment
+        - Missing audio codec / demuxer / filter
+        - Android runtime linking / crash
+        - Release checksum / asset
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `bash scripts/build.sh` or invoke `libffmpeg.so` with ...
+        2. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: release_tag
+    attributes:
+      label: Release Tag or Commit
+      placeholder: "v7.1.1-audio-2"
+    validations:
+      required: true
+  - type: input
+    id: abi
+    attributes:
+      label: Target ABI(s)
+      placeholder: "arm64-v8a / armeabi-v7a / x86 / x86_64"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Build Host OS or Android Device / API Level
+      placeholder: "Android 15 (16 KB page size) / Ubuntu 24.04 WSL2"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or Output (Optional)
+      description: Attach build output, `llvm-readelf` output, `logcat`, or `ffmpeg` stderr if available.

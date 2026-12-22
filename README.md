@@ -1,5 +1,9 @@
 # ffmpeg-android-audio
 
+[![Latest Release](https://img.shields.io/github/v/release/bagas39/ffmpeg-android-audio?color=D4002A&labelColor=181818&label=Release&logo=github&logoColor=white&style=flat-square)](https://github.com/bagas39/ffmpeg-android-audio/releases)
+[![CI Build Check](https://img.shields.io/github/actions/workflow/status/bagas39/ffmpeg-android-audio/ci.yml?branch=main&labelColor=181818&label=CI&logo=githubactions&logoColor=white&style=flat-square)](https://github.com/bagas39/ffmpeg-android-audio/actions/workflows/ci.yml)
+[![License: GPL-3.0-only](https://img.shields.io/badge/License-GPL--3.0--only-181818?labelColor=D4002A&style=flat-square&logo=gnu&logoColor=white)](LICENSE)
+
 Audio-only Android builds of FFmpeg 7.1.1 and LAME 3.100 (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`) distributed under `GPL-3.0-only`.
 
 Upstream mobile FFmpeg packages typically bundle video encoders (`libaom`, `SVT-AV1`, `x264`, `x265`, `libvpx`), subtitle renderers, and desktop libraries that an Android music player never invokes. This repository compiles only the audio conversion, metadata tagging, album cover attachment, and audio trimming components needed by music apps, shrinking FFmpeg native binaries from roughly 33 MB per ABI down to under 2 MB per ABI.
@@ -21,16 +25,16 @@ ffmpeg-android-audio/
 └── LICENSE                        GNU General Public License v3.0 (GPL-3.0-only)
 ```
 
-## Measured Binary Footprint (`v7.1.1-audio-1`)
+## Measured Binary Footprint (`v7.1.1-audio-2`)
 
-Total release archive size (`ffmpeg-audio-android-v7.1.1-audio-1.zip`): `6.56 MB` (`6,875,176 bytes`)
+Total release archive size (`ffmpeg-audio-android-v7.1.1-audio-2.zip`): `6.57 MB` (`6,892,956 bytes`)
 
 | ABI | Compressed in APK | Uncompressed | Included `.so` files |
 |---|---:|---:|---|
-| `arm64-v8a` | `1.65 MB` | `3.49 MB` | `libffmpeg.so`, `libffprobe.so`, `libavcodec.so`, `libavformat.so`, `libavfilter.so`, `libavutil.so`, `libswresample.so`, `libswscale.so` |
+| `arm64-v8a` | `1.66 MB` | `3.50 MB` | `libffmpeg.so`, `libffprobe.so`, `libavcodec.so`, `libavformat.so`, `libavfilter.so`, `libavutil.so`, `libswresample.so`, `libswscale.so` |
 | `armeabi-v7a` | `1.45 MB` | `2.53 MB` | Same 8 unversioned binaries |
-| `x86` | `1.79 MB` | `3.89 MB` | Same 8 unversioned binaries |
-| `x86_64` | `1.66 MB` | `3.72 MB` | Same 8 unversioned binaries |
+| `x86` | `1.79 MB` | `3.90 MB` | Same 8 unversioned binaries |
+| `x86_64` | `1.67 MB` | `3.73 MB` | Same 8 unversioned binaries |
 
 ## Design Choices for Android Compatibility
 
@@ -57,7 +61,7 @@ The script downloads and verifies upstream tarballs against `config/versions.env
 
 ## Using the Release Bundle in Gradle
 
-Download `ffmpeg-audio-android-v7.1.1-audio-1.zip` from GitHub Releases in a Gradle task, verify its checksum against `SHA256SUMS.txt` before extracting, and register the extracted `jni/<abi>/*.so` directory via `variant.sources.jniLibs?.addGeneratedSourceDirectory(...)`.
+Download `ffmpeg-audio-android-v7.1.1-audio-2.zip` from GitHub Releases in a Gradle task, verify its checksum against `SHA256SUMS.txt` before extracting, and register the extracted `jni/<abi>/*.so` directory via `variant.sources.jniLibs?.addGeneratedSourceDirectory(...)`.
 
 Because `libffmpeg.so` and its shared libraries live directly inside your app's `nativeLibraryDir` (`jniLibs`), point `--ffmpeg-location` to `<nativeLibraryDir>/libffmpeg.so` and do not ship conflicting `libffmpeg*.so` files from other dependencies.
 
